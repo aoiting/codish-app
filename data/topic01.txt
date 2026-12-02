@@ -1,0 +1,82 @@
+01
+變數Variables
+變數就係一個貼咗名嘅盒：將值放入去，之後用個名就攞得返。
+
+語法
+用 = 將右邊嘅值放入左邊嘅名。命名規則：只可以用英文字母、數字同底線 _，唔可以數字開頭；慣例用全細階加底線，例如 fruit_count。Python 會分大小階，Name 同 name 係兩個唔同嘅變數。
+
+例子
+Input · Code
+name = "Hei Ting"
+age = 25
+fruits = ["apple", "banana", "cherry"]
+
+age = age + 1        # 重新放入新值，age 變 26
+print(name, age, len(fruits))
+Output · 結果
+Hei Ting 26 3
+輸出：Hei Ting 26 3
+
+補充
+賦值仲有幾種寫法，同埋 input() 嘅型別陷阱：
+
+Input · Code
+# 多重賦值：一行放幾個，左邊嘅名同右邊嘅值逐個對應
+x, y, z = 1, 3.1415, "a"
+
+# 連鎖賦值：三個名同時指住同一個值
+a = b = c = 1
+
+# augmented assignment：將自己改完再放入返
+age = 20
+age += 5     # 25，等於 age = age + 5
+age -= 15    # 10
+
+# input() 入嚟永遠係 str，要計數就要先用 int() 轉返做數字
+n = input("今年幾歲？")
+age = int(n)
+print(type(age))   # <class 'int'>，type() 就係用嚟查型別
+Output · 結果
+（頭幾段冇 print，只係將值放入變數：x=1、y=3.1415、z="a"；a=b=c=1；age 經 += 5、-= 15 後係 10）
+今年幾歲？〔要使用者輸入一個數字〕
+<class 'int'>
+數字同型別嗰邊，一齊補返：int 係冇小數點嘅整數、float 係有小數點嘅數；bool 本身都係數字嚟。
+
+Input · Code
+print(True + True)            # 2，True 其實係 1、False 係 0
+print(7 ** 2, 7 // 2, 7 % 2)  # 49 3 1：** 次方、// 整除、% 餘數
+print(0.1 + 0.2)              # 0.30000000000000004，唔會啱啱好 0.3
+print(round(0.1 + 0.2, 1))    # 0.3，浮點數要用 round() 收拾
+print("5" == 5)               # False：字串同數字係兩個型別
+print(int("5") + 10)          # 15：轉咗型先加到
+print("apple" + "pie")        # applepie：字串相加叫 concatenation
+Output · 結果
+2
+49 3 1
+0.30000000000000004
+0.3
+False
+15
+applepie
+記住："5" + 10 會直接出錯——字串唔可以直接同數字相加，要先 int("5") 轉型；呢個亦係 input() 攞返嚟嘅數點解一定要轉先計到嘅原因。
+
+調轉頭嗰程一樣要識：str() 係將數字轉返做字串。int() 係「字串 → 數字」（為咗計數），str() 係「數字 → 字串」（為咗駁字、印字）——你份 notebook 就係咁寫：num1 = 100、str1 = str(num1)，轉完 type(str1) 就係 str。幾時用？想將數字駁入一句字入面嗰陣：字串唔可以直接 + 數字，一定要先 str() 轉咗先駁得。
+
+Input · Code
+num1 = 100
+str1 = str(num1)
+print(type(str1))          # <class 'str'>，已經唔係 int
+
+score = 92
+# print("分數：" + score)  # 出錯：字串唔可以直接 + 數字
+print("分數：" + str(score))  # 分數：92，先 str() 轉咗先駁到
+print(str(25) + " 歲")        # 25 歲
+Output · 結果
+<class 'str'>
+分數：92
+25 歲
+三個一齊記：int() 字串變數字、str() 數字變字串、type() 查而家係邊種型別。
+
+常見錯位
+唔好用內置字做變數名：dict、list、max、sum 呢啲係 Python 本身嘅工具，你今晚寫過 max = 0——一咁寫，之後成段 code 就用唔返真正嘅 max()。改用 maxx、best 呢類名。
+= 係「放入」，唔係「比較係唔係相等」；比較要用 ==（詳見第 9 個主題）。
