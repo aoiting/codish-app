@@ -1,6 +1,5 @@
 import streamlit as st
 
-st.title("🎈 My new app")
-st.write(
-    "Let's start building! For help and inspiration, head over to [docs.streamlit.io](https://docs.streamlit.io/)."
-)
+st.title("🍽️ Codish")
+st.write("Learn Python from my own notes, one bite at a time")
+question = st.text_input("Ask me anything about Python")
